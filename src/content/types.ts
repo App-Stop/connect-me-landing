@@ -10,6 +10,8 @@ export type LegalDocData = {
   /** shown above the page heading */
   eyebrow: string
   intro: string
+  /** small grey line under the intro; defaults to the effective / last-updated dates from config */
+  meta?: string
   /** paragraphs shown before section 1 */
   preamble: Block[]
   sections: Section[]

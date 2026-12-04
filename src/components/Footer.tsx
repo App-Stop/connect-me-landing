@@ -15,6 +15,7 @@ const links = [
 const legal = [
   { label: 'Privacy Policy', to: '/privacy' },
   { label: 'Terms of Service', to: '/terms' },
+  { label: 'Child Safety', to: '/child-safety' },
   { label: 'Cookie Settings', to: '' },
   { label: 'Contact Us', to: '/contact' },
   { label: 'Delete Account', to: '/delete-account' },

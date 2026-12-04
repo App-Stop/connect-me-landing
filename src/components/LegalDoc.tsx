@@ -37,7 +37,7 @@ export default function LegalDoc({ doc }: { doc: LegalDocData }) {
       eyebrow={doc.eyebrow}
       heading={doc.title}
       intro={doc.intro}
-      meta={`Effective date: ${SITE.effectiveDate} · Last updated: ${SITE.lastUpdated}`}
+      meta={doc.meta ?? `Effective date: ${SITE.effectiveDate} · Last updated: ${SITE.lastUpdated}`}
     >
       {SITE.isDraft && (
         <div role="note" className="mt-6 rounded-3xl border border-amber-400/40 bg-amber-400/10 px-6 py-4 text-[15px] leading-relaxed text-amber-100">
