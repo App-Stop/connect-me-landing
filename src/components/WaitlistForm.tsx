@@ -1,5 +1,6 @@
 import type { RevealProps } from '../lib/reveal'
 import useWaitlistForm from '../lib/useWaitlistForm'
+import FormMessage from './FormMessage'
 import { CITY_MAX, EMAIL_MAX } from '../lib/waitlist'
 
 type Props = {
@@ -10,7 +11,7 @@ type Props = {
 }
 
 export default function WaitlistForm({ tone, emailWidth, reveal }: Props) {
-  const { values, setField, fieldErrors, status, message, submit, submitting } = useWaitlistForm()
+  const { values, setField, fieldErrors, notice, submit, submitting } = useWaitlistForm()
 
   const input =
     tone === 'light'
@@ -77,13 +78,11 @@ export default function WaitlistForm({ tone, emailWidth, reveal }: Props) {
           {submitting ? 'Joining…' : 'Join the waitlist'}
         </button>
       </div>
-      <p
-        role="status"
-        aria-live="polite"
-        className={`text-base font-[590] leading-[1.2] ${status === 'closed' || status === 'error' ? errorText : 'text-snow'}`}
-      >
-        {message || 'Free to join · No card needed'}
-      </p>
+      {notice ? (
+        <FormMessage notice={notice} surface={tone === 'light' ? 'dark' : 'red'} />
+      ) : (
+        <p className="text-base font-[590] leading-[1.2] text-snow">Free to join · No card needed</p>
+      )}
     </form>
   )
 }

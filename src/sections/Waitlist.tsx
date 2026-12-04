@@ -1,6 +1,7 @@
 import { icons } from '../assets/icons'
 import { reveal } from '../lib/reveal'
 import useWaitlistForm from '../lib/useWaitlistForm'
+import FormMessage from '../components/FormMessage'
 import { CITY_MAX, EMAIL_MAX } from '../lib/waitlist'
 
 const perks = ['Extra dates every month', 'Extra broadcasts', 'Locked-in launch discount', 'Early access']
@@ -144,13 +145,7 @@ export default function Waitlist() {
                   {form.submitting ? 'Joining…' : 'Join the waitlist'}
                 </button>
               </form>
-              <p
-                role="status"
-                aria-live="polite"
-                className={`-mt-3 text-[15px] font-[510] leading-[1.2] ${form.status === 'success' ? 'text-white' : 'text-[#ff8585]'}`}
-              >
-                {form.message}
-              </p>
+              {form.notice && <FormMessage notice={form.notice} surface="dark" />}
               <div className="flex flex-wrap items-center gap-6">
                 {['Free to join', 'No card needed'].map((t) => (
                   <span key={t} className="flex items-center gap-2 text-[15px] leading-[1.2] text-white/60">
