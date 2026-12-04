@@ -4,12 +4,12 @@ import useWaitlistForm from '../lib/useWaitlistForm'
 import FormMessage from '../components/FormMessage'
 import { CITY_MAX, EMAIL_MAX } from '../lib/waitlist'
 
-const perks = ['Extra dates every month', 'Extra broadcasts', 'Locked-in launch discount', 'Early access']
+const perks = ['More requests every day', 'More date plans weekly', 'More daily broadcasts', 'Early access']
 
 const steps = [
-  { n: 1, title: 'Join free', text: 'Takes ten seconds. Your spot is locked in.' },
-  { n: 2, title: 'Share your link', text: 'Get your personal invite link right after joining.' },
-  { n: 3, title: 'Unlock more', text: 'Every friend who joins earns you extra dates and broadcasts.' },
+  { n: 1, title: 'Join free', text: 'Enter your email and your city.' },
+  { n: 2, title: 'Create your account', text: 'Sign up in the app with the same email.' },
+  { n: 3, title: 'Get your extras', text: 'Your higher limits start with your new account.' },
 ]
 
 function Toast({
@@ -116,7 +116,7 @@ export default function Waitlist() {
             <span className="text-accent">before everyone else.</span>
           </h2>
           <p {...reveal('up', 200)} className="max-w-[900px] text-lg leading-[1.4] text-white/70 lg:text-[24px]">
-            Join free. Get extra dates, extra broadcasts and a locked-in launch discount.
+            Join free. Get more requests, more date plans and more broadcasts.
             <br className="hidden sm:block" /> No card, free to join.
           </p>
         </div>
@@ -166,22 +166,14 @@ export default function Waitlist() {
                   <span className="text-lg font-[510] leading-[1.2] lg:whitespace-nowrap">{p}</span>
                 </div>
               ))}
-              <p className="text-[15px] leading-[1.2] text-white/75">+ more when friends join</p>
             </div>
           </div>
-
-          <Toast
-            avatar="/images/avatar-jason.png"
-            title="Jason invited 3 friends"
-            sub="Unlocked extra dates"
-            className="animate-float-slow z-20 left-[1044.45px] top-[315px] rotate-[3deg] bg-pass/80 backdrop-blur-[5px]"
-          />
         </div>
 
-        {/* Referral journey */}
+        {/* How it works */}
         <div className="mt-14 flex w-full max-w-[1120px] flex-col items-center gap-9 lg:mt-[60px] lg:pt-6">
           <p {...reveal()} className="text-center text-sm font-[590] uppercase leading-[1.2] tracking-[0.14em] text-accent">
-            Then, invite friends and earn more
+            How it works
           </p>
           <div className="relative grid w-full gap-10 sm:grid-cols-3 sm:gap-0">
             <span className="absolute left-[19.2%] right-[19.2%] top-7 hidden border-t-2 border-dashed border-white/[0.22] sm:block" />

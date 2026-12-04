@@ -13,7 +13,7 @@ export default function FinalCta() {
               starts here.
             </h2>
             <p className="text-lg font-[590] leading-7 lg:text-[24px] lg:leading-8">
-              Join the waitlist. Get early access and extra perks.
+              Join the waitlist. Get early access and more every day.
             </p>
           </div>
           <WaitlistForm tone="glass" emailWidth={380} />

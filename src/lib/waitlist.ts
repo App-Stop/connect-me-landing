@@ -1,6 +1,9 @@
 /**
  * Waitlist API: POST {API}/waitlist  { email, city }   (send only these two fields)
- *   200 { success: true, message }                       -> joined (also for duplicates / existing accounts)
+ *   200 { success: true, message }                       -> two messages:
+ *        "You are on the waitlist"  (new join or repeated join)  -> the page shows its own "you're on the list" text
+ *        any other message, e.g. "You already have a Connect Me account. Waitlist benefits are for new accounts
+ *        only." (the email has an account and is not saved)       -> the page shows the server's message
  *   422 { error: [{ path: 'body.email', message }] }     -> show the error next to that field
  *   403 { code: 'waitlist_closed', message }             -> the waitlist is closed
  */
@@ -35,7 +38,7 @@ function friendlyFieldError(field: WaitlistField, serverMessage: string | undefi
 }
 
 export type WaitlistResult =
-  | { kind: 'success' }
+  | { kind: 'success'; message: string }
   | { kind: 'closed' }
   | { kind: 'invalid'; fieldErrors: FieldErrors }
   | { kind: 'error'; reason: 'network' | 'server' }
@@ -61,7 +64,7 @@ export async function joinWaitlist(input: { email: string; city: string }): Prom
 
   const body: ApiBody = await res.json().catch(() => ({}))
 
-  if (res.ok && body.success !== false) return { kind: 'success' }
+  if (res.ok && body.success !== false) return { kind: 'success', message: body.message ?? '' }
   if (res.status === 403 && body.code === 'waitlist_closed') return { kind: 'closed' }
   if (res.status === 422 && Array.isArray(body.error)) {
     const fieldErrors: FieldErrors = {}

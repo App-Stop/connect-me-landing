@@ -46,14 +46,22 @@ export default function useWaitlistForm() {
     setSubmitting(false)
 
     switch (result.kind) {
-      case 'success':
-        setNotice({
-          kind: 'success',
-          title: 'You’re on the waitlist!',
-          body: `Thanks for joining. We’ll email ${email} as soon as Connect Me is ready for you.`,
-        })
+      case 'success': {
+        // The server answers 200 with a different message when the email already has an account
+        // (nothing is saved then), so only a plain join gets the "you're on the waitlist" text.
+        const joined = !result.message || /^you are on the waitlist\.?$/i.test(result.message.trim())
+        setNotice(
+          joined
+            ? {
+                kind: 'success',
+                title: 'You’re on the waitlist!',
+                body: `Thanks for joining. Your spot is saved for ${email}.`,
+              }
+            : { kind: 'success', title: 'Thanks!', body: result.message },
+        )
         setValues({ email: '', city: '' })
         break
+      }
       case 'closed':
         setNotice({
           kind: 'error',

@@ -134,7 +134,7 @@ export default function Hero() {
               </h1>
               <p {...reveal('up', 300)} className="text-lg leading-7 lg:text-[24px] lg:leading-8">
                 <strong className="font-bold">Connect Me</strong> brings dating into real life. Join the waitlist for
-                extra monthly dates and broadcasts, early access and a locked-in launch discount.
+                more requests and broadcasts every day, more date plans every week and early access.
               </p>
             </div>
             <WaitlistForm tone="light" emailWidth={340} reveal={reveal('up', 450)} />
