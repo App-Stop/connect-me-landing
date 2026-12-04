@@ -25,6 +25,10 @@ npm run preview   # serve the build locally
 
 `/privacy` and `/terms` are the URLs the mobile app already links to. The host must serve `index.html` for every path (`vercel.json` does this on Vercel).
 
+## Waitlist API
+
+The three waitlist forms post `{ email, city }` to `POST {VITE_API_URL}/waitlist` (see `src/lib/waitlist.ts`). The API URL defaults to the dev API (`https://api.dev.connectme.appstopworkforce.com`). Set `VITE_API_URL` (see `.env.example`; for Vercel use the project settings) to point the forms at another API, such as production.
+
 ## Before launch
 
 Fill in every value in `src/config/site.ts` (company name, address, support/privacy email, dates, deletion period, store URLs). Values in [brackets] show as plain text. The legal pages show a draft banner until `isDraft` is set to `false`; the open review items are listed at the top of `src/content/privacy.ts` and `src/content/terms.ts`.

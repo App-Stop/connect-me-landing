@@ -1,5 +1,7 @@
 import { icons } from '../assets/icons'
 import { reveal } from '../lib/reveal'
+import useWaitlistForm from '../lib/useWaitlistForm'
+import { CITY_MAX, EMAIL_MAX } from '../lib/waitlist'
 
 const perks = ['Extra dates every month', 'Extra broadcasts', 'Locked-in launch discount', 'Early access']
 
@@ -33,19 +35,57 @@ function Toast({
   )
 }
 
-function Field({ label, placeholder, className }: { label: string; placeholder: string; className: string }) {
+function Field({
+  label,
+  name,
+  type = 'text',
+  placeholder,
+  className,
+  value,
+  onChange,
+  error,
+  maxLength,
+  autoComplete,
+}: {
+  label: string
+  name: string
+  type?: string
+  placeholder: string
+  className: string
+  value: string
+  onChange: (v: string) => void
+  error?: string
+  maxLength: number
+  autoComplete: string
+}) {
   return (
     <label className={`flex flex-col gap-2.5 ${className}`}>
       <span className="text-sm font-[510] leading-[1.2] text-white/70">{label}</span>
       <input
+        type={type}
+        name={name}
+        required
+        maxLength={maxLength}
+        autoComplete={autoComplete}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={!!error}
         placeholder={placeholder}
-        className="h-14 w-full rounded-[32px] border border-white/[0.14] bg-white/[0.06] px-6 text-base text-white outline-none placeholder:text-white/45 focus:border-accent/60 lg:h-16"
+        className={`h-14 w-full rounded-[32px] border bg-white/[0.06] px-6 text-base text-white outline-none placeholder:text-white/45 focus:border-accent/60 lg:h-16 ${
+          error ? 'border-[#ff8585]' : 'border-white/[0.14]'
+        }`}
       />
+      {error && (
+        <span role="alert" className="text-sm font-[510] leading-[1.2] text-[#ff8585]">
+          {error}
+        </span>
+      )}
     </label>
   )
 }
 
 export default function Waitlist() {
+  const form = useWaitlistForm()
   return (
     <section id="waitlist" className="relative mx-auto max-w-[1920px] px-5 pb-16 pt-16 sm:px-8 lg:h-[1306px] lg:px-0 lg:pb-0 lg:pt-10">
       {/* soft red glow behind the pass */}
@@ -93,16 +133,24 @@ export default function Waitlist() {
             <div className="flex flex-1 flex-col gap-7 rounded-t-[32px] border border-accent/[0.18] bg-pass px-6 py-8 sm:px-10 lg:rounded-l-[32px] lg:rounded-tr-none lg:pb-11 lg:pl-12 lg:pr-14 lg:pt-12">
               <p className="text-sm font-[590] uppercase leading-[1.2] tracking-[0.14em] text-accent">Early access pass</p>
               <h3 className="text-[30px] font-bold leading-[1.2] tracking-[-0.01em] lg:text-[40px]">Claim your free spot</h3>
-              <form onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-                <Field label="Email address" placeholder="you@example.com" className="sm:flex-1" />
-                <Field label="City" placeholder="Texas, US" className="sm:w-[200px] sm:shrink-0" />
+              <form onSubmit={form.submit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-start">
+                <Field label="Email address" name="email" type="email" autoComplete="email" maxLength={EMAIL_MAX} placeholder="you@example.com" className="sm:flex-1" value={form.values.email} onChange={form.setField('email')} error={form.fieldErrors.email} />
+                <Field label="City" name="city" autoComplete="address-level2" maxLength={CITY_MAX} placeholder="Texas, US" className="sm:w-[200px] sm:shrink-0" value={form.values.city} onChange={form.setField('city')} error={form.fieldErrors.city} />
                 <button
                   type="submit"
-                  className="mt-2 h-14 shrink-0 rounded-[32px] bg-brand-b2 pl-8 pr-7 text-base font-[590] leading-[1.2] btn-lift text-white shadow-[0_4px_32px_rgba(240,61,61,0.1)] hover:brightness-110 sm:mt-0 lg:h-16"
+                  disabled={form.submitting}
+                  className="mt-2 h-14 shrink-0 rounded-[32px] bg-brand-b2 pl-8 pr-7 text-base font-[590] leading-[1.2] btn-lift text-white shadow-[0_4px_32px_rgba(240,61,61,0.1)] hover:brightness-110 disabled:cursor-wait disabled:opacity-70 sm:mt-[34px] lg:h-16"
                 >
-                  Join the waitlist
+                  {form.submitting ? 'Joining…' : 'Join the waitlist'}
                 </button>
               </form>
+              <p
+                role="status"
+                aria-live="polite"
+                className={`-mt-3 text-[15px] font-[510] leading-[1.2] ${form.status === 'success' ? 'text-white' : 'text-[#ff8585]'}`}
+              >
+                {form.message}
+              </p>
               <div className="flex flex-wrap items-center gap-6">
                 {['Free to join', 'No card needed'].map((t) => (
                   <span key={t} className="flex items-center gap-2 text-[15px] leading-[1.2] text-white/60">
