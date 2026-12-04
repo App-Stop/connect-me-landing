@@ -1,4 +1,5 @@
 import { icons } from '../assets/icons'
+import SectionLink from './SectionLink'
 
 type Props = {
   label?: string
@@ -29,7 +30,7 @@ export default function JoinButton({
       : 'border border-snow hover:bg-white/10'
 
   return (
-    <a href={href} className={`${base} ${sizes} ${variants} ${className}`}>
+    <SectionLink hash={href} className={`${base} ${sizes} ${variants} ${className}`}>
       <span>{label}</span>
       {storeIcons && (
         <>
@@ -37,6 +38,6 @@ export default function JoinButton({
           <img src={icons.playStore} alt="" className="size-5 lg:size-6" />
         </>
       )}
-    </a>
+    </SectionLink>
   )
 }

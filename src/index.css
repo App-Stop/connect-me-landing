@@ -139,3 +139,37 @@
     box-shadow: 0 10px 30px rgba(240, 61, 61, 0.35);
   }
 }
+
+/* ---------- Reading pages (contact, delete account, legal) ---------- */
+@layer components {
+  .page-prose h2 {
+    @apply text-[28px] font-[860] leading-[1.15] tracking-[-0.02em] text-white sm:text-[36px];
+  }
+  .page-prose h3 {
+    @apply mt-7 text-xl font-bold leading-snug text-white;
+  }
+  .page-prose p,
+  .page-prose li {
+    @apply text-[17px] leading-[1.7] text-white/80 sm:text-[18px];
+  }
+  .page-prose p {
+    @apply mt-3.5;
+  }
+  .page-prose ul.bullets {
+    @apply mt-3.5 flex flex-col gap-2.5;
+  }
+  .page-prose ul.bullets > li {
+    @apply relative pl-7;
+  }
+  .page-prose ul.bullets > li::before {
+    content: '';
+    @apply absolute left-1.5 top-[0.75em] size-2 rounded-full bg-accent;
+  }
+  .page-prose a:not(.btn) {
+    @apply text-[#ff8585] underline underline-offset-4 transition-colors hover:text-white;
+  }
+  .page-prose strong,
+  .page-prose b {
+    @apply font-semibold text-snow;
+  }
+}
