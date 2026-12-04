@@ -6,8 +6,8 @@
 export const SITE = {
   isDraft: false, // set to false once counsel has approved the legal pages and every [placeholder] below is filled
 
-  company: '[Company legal name]',
-  postalAddress: '[Company postal address]',
+  company: 'Connect Me Dating LLC',
+  postalAddress: '30 N Gould St, Ste R, Sheridan, WY 82801, United States',
   supportEmail: 'support@connectme.app', // proposed on the connectme.app domain from the legal drafts: create this mailbox before launch
   privacyEmail: 'privacy@connectme.app', // proposed: create this mailbox (or point it at support) before launch
   dpo: '', // leave empty if no data protection officer is required; the line is then omitted

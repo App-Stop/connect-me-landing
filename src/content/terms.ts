@@ -6,7 +6,7 @@ import type { LegalDocData } from './types'
  * Still open before publishing (not shown on the page):
  *  - confirm subscription renewal / cancellation / refund wording against the live Apple and Google setup
  *  - confirm the in-app deletion flow and that deletion does not cancel store subscriptions
- *  - liability cap (US$100 / 12 months) and governing law (Texas) are assumptions: confirm against the company jurisdiction
+ *  - liability cap (US$100 / 12 months) and governing law (Wyoming, from the LLC address) are assumptions: have counsel confirm
  *  - counsel review: eligibility, content license, safety language, disclaimers, liability limits, indemnity,
  *    governing law and dispute terms (arbitration / class-action waiver only if reviewed and permitted)
  */
@@ -207,7 +207,7 @@ export const terms: LegalDocData = {
       blocks: [
         {
           t: 'p',
-          text: 'These Terms are governed by the laws of the **State of Texas, United States**, without regard to conflict-of-law rules. The state and federal courts located in **Texas** will have jurisdiction, subject to any mandatory consumer protections or dispute-resolution rights in your place of residence.',
+          text: 'These Terms are governed by the laws of the **State of Wyoming, United States**, without regard to conflict-of-law rules. The state and federal courts located in **Wyoming** will have jurisdiction, subject to any mandatory consumer protections or dispute-resolution rights in your place of residence.',
         },
       ],
     },
