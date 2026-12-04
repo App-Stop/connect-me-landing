@@ -1,0 +1,14 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="36" height="36" rx="18" fill="white" fill-opacity="0.0392157"/>
+<rect x="0.5" y="0.5" width="35" height="35" rx="17.5" stroke="white" stroke-opacity="0.101961"/>
+<path d="M21.75 18C21.75 20.0711 20.0711 21.75 18 21.75C15.9289 21.75 14.25 20.0711 14.25 18C14.25 15.9289 15.9289 14.25 18 14.25C20.0711 14.25 21.75 15.9289 21.75 18Z" stroke-width="1.38462" stroke-miterlimit="10" stroke="#F9F4F4"/>
+<path d="M13.5 9H22.5C24.9853 9 27 11.0147 27 13.5V22.5C27 24.9853 24.9853 27 22.5 27H13.5C11.0147 27 9 24.9853 9 22.5V13.5C9 11.0147 11.0147 9 13.5 9Z" stroke-width="1.38462" stroke-linecap="round" stroke-linejoin="round" stroke="#F9F4F4"/>
+<use xlink:href="#stroke0_4379_15754" fill="#F9F4F4"/>
+<mask id="stroke1_4379_15754" fill="white">
+<use xlink:href="#stroke0_4379_15754"/>
+</mask>
+<path d="M24 13.125C24 13.7463 23.4963 14.25 22.875 14.25C22.2537 14.25 21.75 13.7463 21.75 13.125C21.75 12.5037 22.2537 12 22.875 12C23.4963 12 24 12.5037 24 13.125Z" stroke-width="0.173077" stroke="#F9F4F4" mask="url(#stroke1_4379_15754)"/>
+<defs>
+<path id="stroke0_4379_15754" d="M22.875 14.25C23.4963 14.25 24 13.7463 24 13.125C24 12.5037 23.4963 12 22.875 12C22.2537 12 21.75 12.5037 21.75 13.125C21.75 13.7463 22.2537 14.25 22.875 14.25Z"/>
+</defs>
+</svg>

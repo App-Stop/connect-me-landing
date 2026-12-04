@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #0a0505;
+  }
+  body {
+    @apply bg-ink font-sans text-white antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/*
+ * The Figma design is drawn on a 1920px wide canvas. From 1024px up we keep
+ * the exact desktop layout and scale it proportionally (--z is set in App.tsx),
+ * so every size, gap and position matches the design 1:1 at 1920px.
+ */
+@media (min-width: 1024px) {
+  .design-canvas {
+    zoom: var(--z, 1);
+  }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    background-image: linear-gradient(180deg, #fa4747 0%, #b3282a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-casual {
+    background-image: linear-gradient(180deg, #e7a200 0%, #b66100 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-hookup {
+    background-image: linear-gradient(180deg, #c800ff 0%, #2200a8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Above 1600px viewport the canvas is wider than the 1920px map image:
+   fade its left/right edges so no hard seam shows. */
+@media (min-width: 1601px) {
+  .hero-map {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 240px, #000 calc(100% - 240px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 240px, #000 calc(100% - 240px), transparent);
+  }
+}
+
+/* ---------- Motion ----------
+ * Everything below only runs when the user hasn't asked for reduced motion.
+ * Reveal and float animate the individual `translate` / `scale` properties,
+ * so they stack on top of any Tailwind transform (rotate, -translate-x …).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    translate: 0 48px;
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 1s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 1s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal-ready [data-reveal='down'] {
+    translate: 0 -32px;
+  }
+  .reveal-ready [data-reveal='left'] {
+    translate: -80px 0;
+  }
+  .reveal-ready [data-reveal='right'] {
+    translate: 80px 0;
+  }
+  .reveal-ready [data-reveal='zoom'] {
+    translate: 0 32px;
+    scale: 0.9;
+  }
+  .reveal-ready [data-reveal].is-in {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -14px;
+    }
+  }
+  .animate-float {
+    animation: float 5s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      box-shadow: 0 0 40px rgba(240, 61, 61, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 64px rgba(240, 61, 61, 0.65);
+    }
+  }
+  .animate-glow {
+    animation: glow 2.6s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+  .animate-breathe {
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  /* little lift on every primary button */
+  .btn-lift {
+    transition-property: filter, background-color, transform, box-shadow;
+    transition-duration: 200ms;
+  }
+  .btn-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(240, 61, 61, 0.35);
+  }
+}
